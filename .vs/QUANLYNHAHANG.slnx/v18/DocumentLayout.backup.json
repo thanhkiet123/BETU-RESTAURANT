@@ -3,19 +3,7 @@
   "WorkspaceRootPath": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|d:\\2026\\win \u002B\\quanlynhahang\\quanlynhahang\\frmthanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmthanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|d:\\2026\\win \u002B\\quanlynhahang\\quanlynhahang\\frmthanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmthanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|d:\\2026\\win \u002B\\quanlynhahang\\quanlynhahang\\frmthanhtoan.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmthanhtoan.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|D:\\2026\\win \u002B\\QUANLYNHAHANG\\quanlynhahang\\frmmon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|d:\\2026\\win \u002B\\quanlynhahang\\quanlynhahang\\frmmon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmmon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -25,6 +13,18 @@
     {
       "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|D:\\2026\\win \u002B\\QUANLYNHAHANG\\quanlynhahang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|D:\\2026\\win \u002B\\QUANLYNHAHANG\\quanlynhahang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmbanhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|D:\\2026\\win \u002B\\QUANLYNHAHANG\\quanlynhahang\\frmmon.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmmon.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|D:\\2026\\win \u002B\\QUANLYNHAHANG\\quanlynhahang\\frmtachban.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|solutionrelative:quanlynhahang\\frmtachban.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BCD34A3E-0E50-4D20-BBCD-55ED9BF8EE44}|QUANLYNHAHANG\\QUANLYNHAHANG.csproj|D:\\2026\\win \u002B\\QUANLYNHAHANG\\quanlynhahang\\banhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -38,7 +38,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -58,79 +58,64 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "frmThanhToan.Designer.cs",
-              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmThanhToan.Designer.cs",
-              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmThanhToan.Designer.cs",
-              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmThanhToan.Designer.cs*",
-              "RelativeToolTip": "QUANLYNHAHANG\\frmThanhToan.Designer.cs*",
-              "ViewState": "AgIAALMAAAAAAAAAAAAwwMAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-24T07:08:06.774Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "frmThanhToan.cs [Design]",
-              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmThanhToan.cs",
-              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmThanhToan.cs",
-              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmThanhToan.cs [Design]*",
-              "RelativeToolTip": "QUANLYNHAHANG\\frmThanhToan.cs [Design]*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-24T06:37:31.05Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "frmThanhToan.cs",
-              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmThanhToan.cs",
-              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmThanhToan.cs",
-              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmThanhToan.cs*",
-              "RelativeToolTip": "QUANLYNHAHANG\\frmThanhToan.cs*",
-              "ViewState": "AgIAAK8AAAAAAAAAAAAswLsAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-24T06:08:14.9Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "frmMon.cs",
-              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.cs",
-              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmMon.cs",
-              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.cs",
-              "RelativeToolTip": "QUANLYNHAHANG\\frmMon.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAuwCIAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-23T13:32:16.295Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
               "Title": "frmMon.cs [Design]",
               "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.cs",
               "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmMon.cs",
               "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.cs [Design]",
               "RelativeToolTip": "QUANLYNHAHANG\\frmMon.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-23T13:06:52.65Z",
+              "WhenOpened": "2026-03-28T16:10:56.167Z",
               "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "frmBanHang.cs",
+              "DocumentIndex": 3,
+              "Title": "frmBanHang.cs [Design]",
               "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmBanHang.cs",
               "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmBanHang.cs",
-              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmBanHang.cs",
-              "RelativeToolTip": "QUANLYNHAHANG\\frmBanHang.cs",
-              "ViewState": "AgIAAJMAAAAAAAAAAAAAAKsAAAA/AAAAAAAAAA==",
+              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmBanHang.cs [Design]",
+              "RelativeToolTip": "QUANLYNHAHANG\\frmBanHang.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-23T12:49:47.886Z",
+              "WhenOpened": "2026-03-28T16:10:38.014Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "frmMon.Designer.cs",
+              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.Designer.cs",
+              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmMon.Designer.cs",
+              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.Designer.cs",
+              "RelativeToolTip": "QUANLYNHAHANG\\frmMon.Designer.cs",
+              "ViewState": "AgIAAEQBAAAAAAAAAAAgwGUBAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-28T16:08:35.786Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmMon.cs",
+              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.cs",
+              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmMon.cs",
+              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmMon.cs",
+              "RelativeToolTip": "QUANLYNHAHANG\\frmMon.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAMwEEAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-28T16:03:45.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "frmTachBan.cs",
+              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmTachBan.cs",
+              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmTachBan.cs",
+              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmTachBan.cs",
+              "RelativeToolTip": "QUANLYNHAHANG\\frmTachBan.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAAwKAAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-28T15:51:58.436Z"
             },
             {
               "$type": "Document",
@@ -140,9 +125,21 @@
               "RelativeDocumentMoniker": "QUANLYNHAHANG\\BanHang.cs",
               "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\BanHang.cs",
               "RelativeToolTip": "QUANLYNHAHANG\\BanHang.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-23T12:44:48.462Z"
+              "WhenOpened": "2026-03-26T03:22:56.48Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "frmBanHang.cs",
+              "DocumentMoniker": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmBanHang.cs",
+              "RelativeDocumentMoniker": "QUANLYNHAHANG\\frmBanHang.cs",
+              "ToolTip": "D:\\2026\\win \u002B\\QUANLYNHAHANG\\QUANLYNHAHANG\\frmBanHang.cs",
+              "RelativeToolTip": "QUANLYNHAHANG\\frmBanHang.cs",
+              "ViewState": "AgIAAAcBAAAAAAAAAIA5wBcBAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T02:01:41.391Z"
             }
           ]
         }

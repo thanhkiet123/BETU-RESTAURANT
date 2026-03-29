@@ -1,14 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 
 namespace QUANLYNHAHANG
 {
@@ -19,202 +15,96 @@ namespace QUANLYNHAHANG
             InitializeComponent();
         }
 
-          string connectionString = @"Server=.\MSSQLSERVER1;Database=QLNH;Trusted_Connection=True";
-       
+        BanHang db = new BanHang();
+
         string maBanNguon = "";
         string maBanDich = "";
-        string maBanDangChon;
+        string maBanDangChon = "";
 
         bool dangChuyenBan = false;
         bool dangGopBan = false;
         bool dangTachBan = false;
 
-       
-
-        // ============================================================
-        // ====== LOAD DANH SÁCH BÀN ======
-        // ============================================================
-
-        List<(string MaBan, string TenBan, int SoCho, int TrangThai)> GetBan()
+        // ==========================
+        // LOAD DATA
+        // ==========================
+        DataTable GetBan()
         {
-            var ds = new List<(string, string, int, int)>();
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                conn.Open();
-
-                SqlCommand cmd = new SqlCommand("sp_GetBan", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                SqlDataReader rd = cmd.ExecuteReader();
-
-                while (rd.Read())
-                {
-                    ds.Add((
-                        rd["MaBan"].ToString(),
-                        rd["TenBan"].ToString(),
-                        Convert.ToInt32(rd["SoChoNgoi"]),
-                        Convert.ToInt32(rd["TrangThai"])
-                    ));
-                }
-            }
-
-            return ds;
+            return db.LayDuLieu("sp_GetBan");
         }
 
         HashSet<string> LayBanDangCoHoaDon()
         {
             HashSet<string> ds = new HashSet<string>();
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            DataTable dt = db.LayDuLieu("sp_GetBanDangCoHoaDon");
+
+            foreach (DataRow row in dt.Rows)
             {
-                conn.Open();
-
-                SqlCommand cmd = new SqlCommand("sp_GetBanDangCoHoaDon", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                SqlDataReader rd = cmd.ExecuteReader();
-
-                while (rd.Read())
-                {
-                    ds.Add(rd["MaBan"].ToString());
-                }
+                ds.Add(row["MaBan"].ToString());
             }
 
             return ds;
         }
 
-        // ============================================================
-        // ====== UI ======
-        // ============================================================
-
-        protected override void OnPaintBackground(PaintEventArgs e)
-        {
-            using (LinearGradientBrush brush = new LinearGradientBrush(
-                this.ClientRectangle,
-                Color.FromArgb(52, 152, 219),
-                Color.FromArgb(44, 62, 80),
-                90F))
-            {
-                e.Graphics.FillRectangle(brush, this.ClientRectangle);
-            }
-        }
-
-        void BoGocButton(Button btn)
-        {
-            GraphicsPath path = new GraphicsPath();
-            int r = 20;
-
-            path.AddArc(0, 0, r, r, 180, 90);
-            path.AddArc(btn.Width - r, 0, r, r, 270, 90);
-            path.AddArc(btn.Width - r, btn.Height - r, r, r, 0, 90);
-            path.AddArc(0, btn.Height - r, r, r, 90, 90);
-
-            btn.Region = new Region(path);
-        }
-
-        void VeShadow(Button btn)
-        {
-            btn.Paint += (s, e) =>
-            {
-                Rectangle rect = new Rectangle(3, 3, btn.Width - 6, btn.Height - 6);
-
-                using (GraphicsPath path = new GraphicsPath())
-                {
-                    int r = 20;
-
-                    path.AddArc(rect.X, rect.Y, r, r, 180, 90);
-                    path.AddArc(rect.Right - r, rect.Y, r, r, 270, 90);
-                    path.AddArc(rect.Right - r, rect.Bottom - r, r, r, 0, 90);
-                    path.AddArc(rect.X, rect.Bottom - r, r, r, 90, 90);
-                    path.CloseFigure();
-
-                    using (Pen pen = new Pen(Color.FromArgb(40, 0, 0, 0), 3))
-                    {
-                        e.Graphics.DrawPath(pen, path);
-                    }
-                }
-            };
-        }
-
-        // ============================================================
-        // ====== LOAD BÀN ======
-        // ============================================================
-
+        // ==========================
+        // LOAD UI BÀN
+        // ==========================
         void LoadBan(string khu)
         {
-            var dsBan = GetBan();
+            DataTable dt = GetBan();
             var banDangOrder = LayBanDangCoHoaDon();
 
-            // ===== LỌC KHU =====
-            if (khu == "A")
-                dsBan = dsBan.Where(x => x.MaBan.StartsWith("BA")).ToList();
-            else if (khu == "B")
-                dsBan = dsBan.Where(x => x.MaBan.StartsWith("BB")).ToList();
-            else
-                dsBan = dsBan.Where(x => x.MaBan.StartsWith("BV")).ToList();
-
-            // ===== SẮP XẾP =====
-            dsBan = dsBan.OrderBy(x =>
+            var dsBan = dt.AsEnumerable().Where(row =>
             {
-                string so = new string(x.MaBan.SkipWhile(c => !char.IsDigit(c)).ToArray());
+                string ma = row["MaBan"].ToString();
+                if (khu == "A") return ma.StartsWith("BA");
+                if (khu == "B") return ma.StartsWith("BB");
+                return ma.StartsWith("BV");
+            })
+            .OrderBy(row =>
+            {
+                string ma = row["MaBan"].ToString();
+                string so = new string(ma.SkipWhile(c => !char.IsDigit(c)).ToArray());
                 return int.Parse(so);
-            }).ToList();
+            })
+            .ToList();
 
             flpBan.Controls.Clear();
 
-            // ===== CONFIG 4 CỘT =====
-            int soCot = 4;
-            int margin = 10;
-
-            int panelWidth = flpBan.ClientSize.Width;
-
-            int btnWidth = (panelWidth / soCot) - (margin * 2);
-            int btnHeight = 200;
-
-            foreach (var ban in dsBan)
+            foreach (var row in dsBan)
             {
+                string maBan = row["MaBan"].ToString();
+                string tenBan = row["TenBan"].ToString();
+                int soCho = Convert.ToInt32(row["SoChoNgoi"]);
+                int trangThai = Convert.ToInt32(row["TrangThai"]);
+
                 Button btn = new Button();
+                btn.Width = 180;
+                btn.Height = 120;
+                btn.Margin = new Padding(10);
+                btn.Tag = maBan;
 
-                btn.Width = btnWidth;
-                btn.Height = btnHeight;
-                btn.Margin = new Padding(margin);
-
-                btn.Tag = ban.MaBan;
-
-                // ===== TEXT HIỂN THỊ =====
-                btn.Text = $"🍽 {ban.TenBan}\n({ban.MaBan})\n{ban.SoCho} chỗ";
-
+                btn.Text = $"{tenBan}\n{maBan}\n{soCho} chỗ";
                 btn.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-                btn.TextAlign = ContentAlignment.MiddleCenter;
 
-                // ===== MÀU TRẠNG THÁI =====
-                if (banDangOrder.Contains(ban.MaBan))
-                    btn.BackColor = Color.FromArgb(241, 196, 15); // vàng
-                else if (ban.TrangThai == 0)
-                    btn.BackColor = Color.FromArgb(46, 204, 113); // xanh
+                if (banDangOrder.Contains(maBan))
+                    btn.BackColor = Color.Gold;
+                else if (trangThai == 0)
+                    btn.BackColor = Color.Green;
                 else
                     btn.BackColor = Color.Gray;
 
                 btn.ForeColor = Color.White;
-
-                btn.FlatStyle = FlatStyle.Flat;
-                btn.FlatAppearance.BorderSize = 0;
-
                 btn.Click += BtnBan_Click;
-
-                // ===== BO GÓC + SHADOW =====
-                BoGocButton(btn);
-                VeShadow(btn);
 
                 flpBan.Controls.Add(btn);
             }
         }
 
-        // ============================================================
-        // ====== CLICK BÀN ======
-        // ============================================================
-
+        // ==========================
+        // CLICK BÀN
+        // ==========================
         private void BtnBan_Click(object sender, EventArgs e)
         {
             Button btn = sender as Button;
@@ -230,21 +120,13 @@ namespace QUANLYNHAHANG
                     return;
                 }
 
-                maBanDich = maBan;
-
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                if (maBanNguon == maBan)
                 {
-                    conn.Open();
-
-                    SqlCommand cmd = new SqlCommand("sp_ChuyenBan", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@BanCu", maBanNguon);
-                    cmd.Parameters.AddWithValue("@BanMoi", maBanDich);
-
-                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Không thể chuyển cùng 1 bàn");
+                    return;
                 }
 
+                ChuyenBan(maBanNguon, maBan);
                 MessageBox.Show("Chuyển bàn thành công");
                 ResetTrangThai();
                 return;
@@ -256,26 +138,26 @@ namespace QUANLYNHAHANG
                 if (maBanNguon == "")
                 {
                     maBanNguon = maBan;
-                    MessageBox.Show("Chọn bàn thứ 2");
+                    MessageBox.Show("Đã chọn bàn nguồn: " + maBan + "\nChọn bàn đích");
                     return;
                 }
 
-                maBanDich = maBan;
-
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                if (maBanNguon == maBan)
                 {
-                    conn.Open();
-
-                    SqlCommand cmd = new SqlCommand("sp_GopBan", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@BanChinh", maBanNguon);
-                    cmd.Parameters.AddWithValue("@BanPhu", maBanDich);
-
-                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Không thể gộp cùng 1 bàn");
+                    return;
                 }
 
-                MessageBox.Show("Gộp bàn thành công");
+                try
+                {
+                    GopBan(maBanNguon, maBan);
+                    MessageBox.Show("Gộp bàn thành công");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi gộp bàn: " + ex.Message);
+                }
+
                 ResetTrangThai();
                 return;
             }
@@ -286,70 +168,99 @@ namespace QUANLYNHAHANG
                 if (maBanNguon == "")
                 {
                     maBanNguon = maBan;
-                    MessageBox.Show("Chọn bàn mới để tách");
+                    MessageBox.Show("Chọn bàn mới");
                     return;
                 }
 
-                maBanDich = maBan;
+                frmTachBan f = new frmTachBan(maBanNguon, maBan);
+                f.ShowDialog();
 
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    conn.Open();
-
-                    SqlCommand cmd = new SqlCommand("sp_TachBan", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@BanCu", maBanNguon);
-                    cmd.Parameters.AddWithValue("@BanMoi", maBanDich);
-
-                    cmd.ExecuteNonQuery();
-                }
-
-                MessageBox.Show("Tách bàn thành công");
                 ResetTrangThai();
                 return;
             }
 
             // ===== MỞ FORM MÓN =====
             maBanDangChon = maBan;
-            string maHoaDon = null;
+            string maHD = LayHoacTaoHoaDon(maBan);
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            if (string.IsNullOrEmpty(maHD))
             {
-                conn.Open();
-
-                SqlCommand cmd = new SqlCommand("sp_LayHoaDonTheoBan", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@MaBan", maBanDangChon);
-
-                object result = cmd.ExecuteScalar();
-
-                if (result != null)
-                {
-                    maHoaDon = result.ToString();
-                }
-                else
-                {
-                    SqlCommand cmd2 = new SqlCommand("sp_TaoHoaDon", conn);
-                    cmd2.CommandType = CommandType.StoredProcedure;
-
-                    cmd2.Parameters.AddWithValue("@MaBan", maBanDangChon);
-                    cmd2.Parameters.AddWithValue("@MaNhanVien", "NVNV1");
-
-                    maHoaDon = cmd2.ExecuteScalar().ToString();
-                }
+                MessageBox.Show("Không tạo được hóa đơn!");
+                return;
             }
 
-            frmMon f = new frmMon(maBanDangChon, maHoaDon);
-            f.ShowDialog();
+            frmMon fMon = new frmMon(maBanDangChon, maHD);
+            fMon.ShowDialog();
 
-            LoadBanDangChon();
+            LoadBan("A");
+
         }
 
-        // ============================================================
-        // ====== RESET ======
-        // ============================================================
+        // ==========================
+        // DATABASE ACTION
+        // ==========================
+        void ChuyenBan(string banCu, string banMoi)
+        {
+            var ds = LayBanDangCoHoaDon();
 
+            if (!ds.Contains(banCu))
+            {
+                MessageBox.Show("Bàn nguồn chưa có hóa đơn!");
+                return;
+            }
+
+            if (ds.Contains(banMoi))
+            {
+                MessageBox.Show("Bàn đích đã có khách!");
+                return;
+            }
+
+            db.XuLy("sp_ChuyenBan", new List<SqlParameter>()
+    {
+        new SqlParameter("@BanCu", banCu),
+        new SqlParameter("@BanMoi", banMoi)
+    });
+        }
+
+        void GopBan(string ban1, string ban2)
+        {
+            var ds = LayBanDangCoHoaDon();
+
+            if (!ds.Contains(ban1) && !ds.Contains(ban2))
+            {
+                MessageBox.Show("Cả 2 bàn đều trống!");
+                return;
+            }
+
+            string banChinh = ds.Contains(ban1) ? ban1 : ban2;
+            string banPhu = banChinh == ban1 ? ban2 : ban1;
+
+            db.XuLy("sp_GopBan", new List<SqlParameter>()
+    {
+        new SqlParameter("@BanChinh", banChinh),
+        new SqlParameter("@BanPhu", banPhu)
+    });
+        }
+
+        string LayHoacTaoHoaDon(string maBan)
+        {
+            var pars = new List<SqlParameter>()
+    {
+        new SqlParameter("@MaBan", maBan),
+        new SqlParameter("@MaNhanVien", "NVNV1")
+    };
+
+            DataTable dt = db.LayDuLieu("sp_LayHoacTaoHoaDon", pars);
+
+            if (dt.Rows.Count > 0)
+                return dt.Rows[0][0].ToString();
+
+            return null;
+        }
+
+        // ==========================
+        // CONTROL STATE
+        // ==========================
         void ResetTrangThai()
         {
             dangChuyenBan = false;
@@ -358,20 +269,14 @@ namespace QUANLYNHAHANG
             maBanNguon = "";
             maBanDich = "";
 
-            LoadBanDangChon();
-        }
-
-        void LoadBanDangChon()
-        {
             LoadBan("A");
         }
 
+        // ==========================
+        // EVENTS
+        // ==========================
         private void frmBanHang_Load(object sender, EventArgs e)
         {
-            flpBan.FlowDirection = FlowDirection.LeftToRight;
-            flpBan.WrapContents = true;
-            flpBan.AutoScroll = true;
-
             LoadBan("A");
         }
 

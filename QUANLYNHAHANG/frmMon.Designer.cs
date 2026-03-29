@@ -50,6 +50,7 @@
             this.btnKhaiVi = new System.Windows.Forms.Button();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.label1 = new System.Windows.Forms.Label();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer4)).BeginInit();
             this.splitContainer4.Panel1.SuspendLayout();
@@ -77,7 +78,7 @@
             this.lblBan.Location = new System.Drawing.Point(70, 93);
             this.lblBan.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
             this.lblBan.Name = "lblBan";
-            this.lblBan.Size = new System.Drawing.Size(85, 30);
+            this.lblBan.Size = new System.Drawing.Size(68, 23);
             this.lblBan.TabIndex = 3;
             this.lblBan.Text = "label1";
             // 
@@ -105,7 +106,6 @@
             this.btnResetBan.TabIndex = 5;
             this.btnResetBan.Text = "Reset bàn";
             this.btnResetBan.UseVisualStyleBackColor = true;
-            this.btnResetBan.Click += new System.EventHandler(this.btnResetBan_Click);
             // 
             // btnOrder
             // 
@@ -179,7 +179,6 @@
             this.button2.TabIndex = 9;
             this.button2.Text = "button2";
             this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // lblTongTien
             // 
@@ -189,7 +188,7 @@
             this.lblTongTien.Location = new System.Drawing.Point(0, 0);
             this.lblTongTien.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
             this.lblTongTien.Name = "lblTongTien";
-            this.lblTongTien.Size = new System.Drawing.Size(125, 29);
+            this.lblTongTien.Size = new System.Drawing.Size(100, 25);
             this.lblTongTien.TabIndex = 0;
             this.lblTongTien.Text = "Tổng tiền:";
             // 
@@ -225,7 +224,6 @@
             this.dgvHoaDon.RowHeadersWidth = 51;
             this.dgvHoaDon.Size = new System.Drawing.Size(810, 490);
             this.dgvHoaDon.TabIndex = 0;
-            this.dgvHoaDon.RowPrePaint += new System.Windows.Forms.DataGridViewRowPrePaintEventHandler(this.dgvHoaDon_RowPrePaint);
             // 
             // splitContainer3
             // 
@@ -286,7 +284,6 @@
             this.btnDoUong.TabIndex = 5;
             this.btnDoUong.Text = "Đồ Uống";
             this.btnDoUong.UseVisualStyleBackColor = true;
-            this.btnDoUong.Click += new System.EventHandler(this.btnDoUong_Click);
             // 
             // btnTrangMieng
             // 
@@ -299,7 +296,6 @@
             this.btnTrangMieng.TabIndex = 4;
             this.btnTrangMieng.Text = "Tráng Miệng";
             this.btnTrangMieng.UseVisualStyleBackColor = true;
-            this.btnTrangMieng.Click += new System.EventHandler(this.btnTrangMieng_Click);
             // 
             // btnLau
             // 
@@ -312,7 +308,6 @@
             this.btnLau.TabIndex = 3;
             this.btnLau.Text = "Món Lẩu";
             this.btnLau.UseVisualStyleBackColor = true;
-            this.btnLau.Click += new System.EventHandler(this.btnLau_Click);
             // 
             // btnMonChinh
             // 
@@ -325,7 +320,6 @@
             this.btnMonChinh.TabIndex = 2;
             this.btnMonChinh.Text = "Món Chính";
             this.btnMonChinh.UseVisualStyleBackColor = true;
-            this.btnMonChinh.Click += new System.EventHandler(this.btnMonChinh_Click);
             // 
             // btnComMi
             // 
@@ -338,7 +332,6 @@
             this.btnComMi.TabIndex = 1;
             this.btnComMi.Text = "Cơm, Mì";
             this.btnComMi.UseVisualStyleBackColor = true;
-            this.btnComMi.Click += new System.EventHandler(this.btnComMi_Click);
             // 
             // btnKhaiVi
             // 
@@ -351,7 +344,6 @@
             this.btnKhaiVi.TabIndex = 0;
             this.btnKhaiVi.Text = "Khai Vị";
             this.btnKhaiVi.UseVisualStyleBackColor = true;
-            this.btnKhaiVi.Click += new System.EventHandler(this.btnKhaiVi_Click);
             // 
             // tableLayoutPanel1
             // 
@@ -396,11 +388,21 @@
             this.splitContainer1.SplitterWidth = 9;
             this.splitContainer1.TabIndex = 2;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(538, 12);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(191, 23);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "BETU RESTAURANT";
+            // 
             // frmMon
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 30F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1924, 1055);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.lblBan);
             this.Font = new System.Drawing.Font("Cambria", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
@@ -459,5 +461,6 @@
         private System.Windows.Forms.Button btnKhaiVi;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.SplitContainer splitContainer1;
+        private System.Windows.Forms.Label label1;
     }
 }

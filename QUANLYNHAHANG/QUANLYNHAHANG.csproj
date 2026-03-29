@@ -59,6 +59,12 @@
     <Compile Include="frmMon.Designer.cs">
       <DependentUpon>frmMon.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmTachBan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTachBan.Designer.cs">
+      <DependentUpon>frmTachBan.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmThanhToan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -72,6 +78,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmMon.resx">
       <DependentUpon>frmMon.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTachBan.resx">
+      <DependentUpon>frmTachBan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmThanhToan.resx">
       <DependentUpon>frmThanhToan.cs</DependentUpon>
