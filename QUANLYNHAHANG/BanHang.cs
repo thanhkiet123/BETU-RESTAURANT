@@ -12,7 +12,7 @@ namespace QUANLYNHAHANG
         public BanHang()
         {
             con = new SqlConnection(
-                @"Data source=.\MSSQLSERVER1;Initial Catalog=QLNH;Integrated Security=True");
+                @"Data source=localhost;Initial Catalog=QLNH;Integrated Security=True");
 
             if (con.State == ConnectionState.Closed)
                 con.Open();
@@ -53,5 +53,6 @@ namespace QUANLYNHAHANG
                 return cmd.ExecuteNonQuery();
             }
         }
+
     }
 }

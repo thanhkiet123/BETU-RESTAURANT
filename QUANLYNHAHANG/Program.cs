@@ -16,7 +16,7 @@ namespace QUANLYNHAHANG
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmBanHang());
+            Application.Run(new Form1());
         }
     }
 }
